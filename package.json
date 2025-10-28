@@ -1,6 +1,6 @@
 {
   "name": "@sghere/react-confirm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "✨ A zero-setup, Promise-based confirm dialog for React — beautifully simple and type-safe.",
   "author": {
     "name": "Shubham Gaikwad",
@@ -46,8 +46,6 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.1.16",
     "class-variance-authority": "^0.7.1",
-    "react": "^16.11.0",
-    "react-dom": "^18.0.0",
     "tailwind-merge": "^3.3.1"
   },
   "peerDependencies": {
@@ -62,6 +60,8 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.16",
     "tsup": "^8.5.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "react": "^16.11.0",
+    "react-dom": "^18.0.0"
   }
 }

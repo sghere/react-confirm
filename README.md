@@ -41,19 +41,23 @@ bun add @sghere/react-confirm
 
 ```tsx
 import { confirm } from "@sghere/react-confirm";
+import "@sghere/react-confirm/dist/react-confirm.css";
 
-async function handleDelete() {
-  const ok = await confirm({
-    heading: "Delete Item",
-    message: "Are you sure you want to delete this item?",
-  });
+// Example usage
+<button
+  onClick={() => {
+    confirm({
+      heading: "Are you sure?",
+      body: "This will be deleted",
+      onConfirm: () => {
+        alert("Deleted ✅");
+      },
+    });
+  }}
+>
+  Delete Item
+</button>
 
-  if (ok) {
-    console.log("✅ Deleted");
-  } else {
-    console.log("❌ Cancelled");
-  }
-}
 ```
 
 ### 2️⃣ Default Look
