@@ -1,0 +1,67 @@
+{
+  "name": "@sghere/react-confirm",
+  "version": "1.0.0",
+  "description": "✨ A zero-setup, Promise-based confirm dialog for React — beautifully simple and type-safe.",
+  "author": {
+    "name": "Shubham Gaikwad",
+    "email": "shubhamgaikwad.dev@gmail.com",
+    "url": "https://github.com/sghere"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "confirm",
+    "dialog",
+    "modal",
+    "promise",
+    "async",
+    "typescript",
+    "tailwind",
+    "ui",
+    "component",
+    "react-library"
+  ],
+  "homepage": "https://github.com/sghere/react-confirm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sghere/react-confirm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sghere/react-confirm/issues"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:css": "bunx @tailwindcss/cli -i ./src/index.css -o ./dist/react-confirm.css --minify",
+    "build:lib": "tsup",
+    "build": "bun run build:css && bun run build:lib",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "bun run clean && bun run build"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.16",
+    "class-variance-authority": "^0.7.1",
+    "react": "^16.11.0",
+    "react-dom": "^18.0.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "peerDependencies": {
+    "react": ">=16.11.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.16",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}
