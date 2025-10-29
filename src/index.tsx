@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import { Button } from "./components/button";
+import { Button, cn } from "./components/button";
 
 export type ConfirmOptions = {
   heading?: React.ReactNode;
   body?: React.ReactNode;
-  message: string;
   onConfirm?: () => unknown;
   footer?: (actions: {
     onCancel?: (
@@ -16,8 +15,9 @@ export type ConfirmOptions = {
       e: React.MouseEvent<HTMLButtonElement | HTMLDivElement>
     ) => void;
   }) => React.ReactNode;
-  confirmText: string;
-  cancelText: string;
+  confirmText?: string;
+  cancelText?: string;
+  width?: "sm" | "md" | "lg" | "xl";
 };
 
 export const confirm = async ({
@@ -27,6 +27,7 @@ export const confirm = async ({
   onConfirm,
   confirmText = "Confirm",
   cancelText = "Cancel",
+  width = "md",
 }: ConfirmOptions): Promise<boolean> => {
   const container = document.createElement("div");
   container.className = "react-confirm-modal";
@@ -47,7 +48,6 @@ export const confirm = async ({
       }, []);
 
       const close = (value: boolean) => {
-        console.log({ value });
         value ? resolve(value) : reject(value);
         unMountModal();
       };
@@ -76,20 +76,31 @@ export const confirm = async ({
             });
         } else close(false);
       };
+
       return (
         <div
-          className="fixed h-full bg-black/30 w-full z-50 grid place-items-center"
+          className="fixed h-full top-0 left-0 bg-black/30 w-full z-50 grid place-items-center"
           onClick={handleCancel}
         >
-          <div className="modal bg-white w-[400px] rounded-lg">
-            <div className="header border-b border-b-gray-400 p-3">
+          <div
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+            className={cn("modal bg-white rounded-lg", {
+              "w-[300px]": width === "sm",
+              "w-[400px]": width === "md",
+              "w-[550px]": width === "lg",
+              "w-[800px]": width === "xl",
+            })}
+          >
+            <div className="header border-b border-b-gray-50 p-3">
               {heading}
             </div>
             <div className="body p-3">{body}</div>
             {typeof footer === "function" ? (
               footer({ onCancel: handleCancel, onConfirm: handleConfirm })
             ) : (
-              <div className="footer border-t flex gap-2 justify-end border-t-gray-400 p-3">
+              <div className="footer border-t flex gap-2 justify-end border-t-gray-50 p-3">
                 <Button variant={"outline"} onClick={handleCancel}>
                   {cancelText}
                 </Button>
