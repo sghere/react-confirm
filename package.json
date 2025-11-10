@@ -1,6 +1,6 @@
 {
   "name": "@sghere/react-confirm",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "✨ A zero-setup, Promise-based confirm dialog for React — beautifully simple and type-safe.",
   "author": {
     "name": "Shubham Gaikwad",
